@@ -1972,12 +1972,12 @@ describe('Test geo interactions', function () {
                 delete window.PlotlyGeoAssets.topojson.world_110m;
             }
             gd = createGraphDiv();
-            spyOn(d3, 'json').and.callThrough();
+            spyOn(topojsonUtils, 'getTopojsonPath').and.callThrough();
         });
 
         function _assert(cnt) {
             return function () {
-                expect(d3.json).toHaveBeenCalledTimes(cnt);
+                expect(topojsonUtils.getTopojsonPath).toHaveBeenCalledTimes(cnt);
             };
         }
 
