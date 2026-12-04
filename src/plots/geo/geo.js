@@ -91,7 +91,7 @@ proto.plot = function (geoCalcData, fullLayout, promises, replot) {
         var trace = geoCalcData[0][0].trace;
         trace._geo = _this;
 
-        if (trace.locationmode !== 'geojson-id') {
+        if (trace.locationmode && trace.locationmode !== 'geojson-id') {
             needsTopojson = true;
         }
 
