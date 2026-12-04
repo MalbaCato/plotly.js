@@ -2049,6 +2049,14 @@ describe('Test geo interactions', function () {
                 .then(_assert(1))
                 .then(done, done.fail);
         });
+
+        it('- custom geo-json', function (done) {
+            var fig = Lib.extendDeep({}, require('../../image/mocks/geo_custom-geojson.json'));
+
+            Plotly.newPlot(gd, fig)
+                .then(_assert(0))
+                .then(done, done.fail);
+        });
     });
 });
 
