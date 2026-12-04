@@ -1972,12 +1972,12 @@ describe('Test geo interactions', function () {
                 delete window.PlotlyGeoAssets.topojson.world_110m;
             }
             gd = createGraphDiv();
-            spyOn(d3, 'json').and.callThrough();
+            spyOn(topojsonUtils, 'getTopojsonPath').and.callThrough();
         });
 
         function _assert(cnt) {
             return function () {
-                expect(d3.json).toHaveBeenCalledTimes(cnt);
+                expect(topojsonUtils.getTopojsonPath).toHaveBeenCalledTimes(cnt);
             };
         }
 
@@ -2047,6 +2047,14 @@ describe('Test geo interactions', function () {
                     return Plotly.relayout(gd, 'geo.visible', true);
                 })
                 .then(_assert(1))
+                .then(done, done.fail);
+        });
+
+        it('- custom geo-json', function (done) {
+            var fig = Lib.extendDeep({}, require('../../image/mocks/geo_custom-geojson.json'));
+
+            Plotly.newPlot(gd, fig)
+                .then(_assert(0))
                 .then(done, done.fail);
         });
     });
