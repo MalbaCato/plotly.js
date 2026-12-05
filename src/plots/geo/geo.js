@@ -81,6 +81,7 @@ proto.plot = function (geoCalcData, fullLayout, promises, replot) {
     var needsTopojson = false;
     for (var k in constants.layerNameToAdjective) {
         if (k !== 'frame' && geoLayout['show' + k]) {
+            console.log(k)
             needsTopojson = true;
             break;
         }
@@ -92,6 +93,7 @@ proto.plot = function (geoCalcData, fullLayout, promises, replot) {
         trace._geo = _this;
 
         if (trace.locationmode && trace.locationmode !== 'geojson-id') {
+            console.log(i, trace.locationmode)
             needsTopojson = true;
         }
 
