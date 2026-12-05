@@ -130,6 +130,7 @@
     "width": 600,
     "height": 500,
     "showlegend": false,
+    "showcoastlines": false,
     "title": {
       "text": "Geo subplots with custom GeoJSON features",
       "x": 0.1,
