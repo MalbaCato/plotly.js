@@ -121,16 +121,17 @@
   "layout": {
     "geo": {
       "center": { "lon": -74.22, "lat": 42.35 },
-      "projection": { "scale": 3 }
+      "projection": { "scale": 3 },
+      "showcoastlines": false
     },
     "geo2": {
       "center": { "lon": -74.22, "lat": 42.35 },
-      "projection": { "scale": 3 }
+      "projection": { "scale": 3 },
+      "showcoastlines": false
     },
     "width": 600,
     "height": 500,
     "showlegend": false,
-    "showcoastlines": false,
     "title": {
       "text": "Geo subplots with custom GeoJSON features",
       "x": 0.1,
